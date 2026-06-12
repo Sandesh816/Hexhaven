@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(212, 175, 90, 0.08), transparent 26rem),
+    linear-gradient(135deg, #07191d 0%, #0b2229 48%, #171410 100%);
+  color: #f7f2e7;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-brass-500/25 bg-felt-900/90 shadow-xl backdrop-blur-sm;
+  }
+
+  .panel-title {
+    @apply px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-brass-300;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-brass-500/25 bg-felt-950/75 px-3 py-2 text-bone-50 outline-none transition focus:border-brass-300;
+  }
+
+  .btn-brass {
+    @apply rounded-md bg-brass-400 px-4 py-2 font-semibold text-felt-950 transition hover:bg-brass-300 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-ghost {
+    @apply rounded-md border border-brass-500/30 bg-felt-950/50 px-4 py-2 font-semibold text-bone-100 transition hover:border-brass-300 hover:text-brass-300 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-danger {
+    @apply rounded-md border border-red-400/40 bg-red-950/40 px-4 py-2 font-semibold text-red-200 transition hover:bg-red-900/50 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+}
+
+.scroll-slim {
+  scrollbar-color: rgba(212, 175, 90, 0.55) rgba(7, 25, 29, 0.55);
+  scrollbar-width: thin;
+}
+
+.spot-pulse {
+  animation: spotPulse 1.5s ease-in-out infinite;
+}
+
+.dice-pop {
+  animation: dicePop 180ms ease-out;
+}
+
+@keyframes spotPulse {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dicePop {
+  from {
+    transform: scale(0.86);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Board pieces, the robber, and dice are now animated with framer-motion
+   (see Board.tsx / panels.tsx). Reduced-motion is handled globally by the
+   app-level <MotionConfig reducedMotion="user">. */
+
+.toast-in {
+  animation: toastIn 220ms ease-out;
+}
+
+@keyframes toastIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Current player's card breathes softly. */
+.turn-glow {
+  animation: turnGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes turnGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 90, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(212, 175, 90, 0.45);
+  }
+}
+
+/* The remaining CSS animations are decoration only: honor reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  .spot-pulse,
+  .dice-pop,
+  .toast-in,
+  .turn-glow {
+    animation: none;
+  }
+}
